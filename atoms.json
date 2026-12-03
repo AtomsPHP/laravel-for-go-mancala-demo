@@ -1,0 +1,16 @@
+{
+  "project": "mancala",
+  "paths": { "atoms": "guests" },
+  "environments": {
+    "local": {
+      "worker_name": "mancala-go-local",
+      "callback_url": "http://127.0.0.1:18390/atoms/callback",
+      "debug_endpoints": true
+    },
+    "production": {
+      "worker_name": "atoms-mancala-go-demo",
+      "callback_url": "https://mancala-go.atomsphp.dev/atoms/callback",
+      "debug_endpoints": false
+    }
+  }
+}

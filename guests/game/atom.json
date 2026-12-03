@@ -1,0 +1,9 @@
+{
+  "type": "MancalaGame", "rust_abi": 1, "guest_profile": "tinygo-reactor-v1",
+  "methods": {
+    "create": {"args": ["string", "string"], "result": "map"},
+    "snapshot": {"args": [], "result": "map"}
+  },
+  "capabilities": ["sql", "jobs", "timers", "websocket", "broadcast"],
+  "websocket": true, "migrations": ["migrations/001_game.sql"]
+}
