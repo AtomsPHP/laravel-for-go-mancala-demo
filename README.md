@@ -8,7 +8,7 @@ Install Go 1.27.0, TinyGo 0.45.0, Node.js 22.12 or later and a C compiler for th
 
 ```sh
 review=$(mktemp -d)
-gh run download 47012150352 --repo AtomsPHP/atoms --name atoms-go-linux-amd64 --dir "$review"
+gh run download 47017756429 --repo AtomsPHP/atoms --name atoms-go-linux-amd64 --dir "$review"
 (cd "$review" && sha256sum --check SHA256SUMS)
 mkdir -p "$HOME/.local/bin"
 tar -xzf "$review"/atoms-go-*-linux-amd64.tar.gz -C "$HOME/.local/bin" ./atoms-go ./atoms-packager
