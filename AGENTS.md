@@ -1,30 +1,20 @@
 # Laravel for Go Application
 
-This is a full-stack Laravel for Go application with an Inertia + React + TypeScript + Tailwind frontend.
+Laravel for Go serves the Vue Mancala application. The Go guests run in the Atoms Worker.
 
 ## Project Layout
 
-- `bootstrap/app.go` — Application options (`bootstrap.Options()`), routes, middleware, database drivers, migrations, seeders, commands, schedule, listeners, jobs, and services.
-- `routes/` — Route definitions (`web.go`, `api.go`, `channels.go`).
-- `handlers/` — Request handler packages organized by resource.
-- `models/` — Database models (and `CurrentUser`).
-- `services/` — Application services built in `services.New` and accessed via `services.From(ctx)`.
-- `commands/` — Console commands and scheduled tasks.
-- `jobs/` — Queued jobs.
-- `events/` & `listeners/` — Application events and listeners.
-- `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
-- `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
+- `bootstrap/`, `routes/`, `handlers/` and `services/` configure the native application and its HTTP handlers.
+- `guests/game/` owns seats, moves, sockets and expiry. `guests/directory/` stores lobby entries.
+- `jobs/` applies signed lobby updates. `database/migrations/` defines the application tables.
+- `resources/js/` contains the Vue interface and its tests. `tests/` contains local and deployed browser checks.
 
 ## Commands
 
-- Run tests: `go test ./...` (filter by name, e.g. `go test ./tests/feature -run Posts`)
-- Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
-- Vet Go: `go vet ./...`
-- Format Go: `gofmt -w .`
-- Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- Run native and guest harness tests with `go test ./...`.
+- Build the Vue assets with `npm run build` and run the frontend tests with `npm test`.
+- Run framework commands with `go run . <command>` or the compiled application.
+- Use the local browser setup in README.md to run `npm run test:live`.
 
 ## Conventions
 
@@ -44,4 +34,3 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.

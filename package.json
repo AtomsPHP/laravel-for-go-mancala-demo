@@ -6,7 +6,8 @@
     "dev": "vite build --watch",
     "build": "vite build",
     "test": "vitest run",
-    "test:live": "node tests/live.mjs"
+    "test:live": "node tests/live.mjs",
+    "test:production": "node tests/production.mjs"
   },
   "dependencies": {
     "prismjs": "^1.30.0",
